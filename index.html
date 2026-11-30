@@ -1823,7 +1823,7 @@ document.addEventListener('click', function(e){
   goLead(a.getAttribute('data-city') || '');
 });
 
-// --- Отправка заявки: LEAD_ENDPOINT → иначе WhatsApp 8071 (UZ/TJ — Telegram @ordoholding) с данными формы (заявка не теряется) ---
+// --- Отправка заявки: LEAD_ENDPOINT → иначе WhatsApp 8071 с данными формы (заявка не теряется) ---
 function normPhone(v){
   var s = String(v || '').trim();
   if (!s || /[^\d\s()+\-.]/.test(s)) return null;
@@ -1864,10 +1864,11 @@ function normPhone(v){
     if (!document.getElementById('lf-consent').checked) return fail('lf_err_consent', 'lf-consent');
     form.querySelectorAll('.bad').forEach(function(x){ x.classList.remove('bad'); });
 
+    try { ym(98136996,'reachGoal','lead_form'); } catch(x) {} try { gtag('event','generate_lead',{form:'ordogen'}); } catch(x) {}
     var payload = {name: name, phone: phone, city: city, family: true, source: 'franch', page: location.href, lang: CUR_LANG};
     var msg = 'Заявка на франшизу ORDOGEN\nИмя: ' + name + '\nТелефон: ' + phone + '\nГород: ' + city
             + '\nСемейная пара с детьми: да\nЯзык сайта: ' + CUR_LANG + '\nСтраница: ' + location.href;
-    var waUrl = (CUR_LANG === 'uz' || CUR_LANG === 'tj') ? 'https://t.me/ordoholding' : 'https://wa.me/77768808071?text=' + encodeURIComponent(msg);
+    var waUrl = 'https://wa.me/77768808071?text=' + encodeURIComponent(msg);
     function fallback(){
       try { var w = window.open(waUrl, '_blank'); if (w) w.opener = null; } catch(x) {}
       done(waUrl);
